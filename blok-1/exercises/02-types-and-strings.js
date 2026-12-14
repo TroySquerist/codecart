@@ -22,3 +22,8 @@ console.log('Zonder conversie ("2" + 1):', buggyQuantity);
 // c) Bereken 'lineTotal' (unitPrice * updatedQuantity) en print het resultaat én het typeof naar de console.
 
 // Schrijf hieronder jouw code:
+const cleanQuantity = Number(rawQuantityFromInput);
+const updatedQuantity = cleanQuantity + 1;
+console.log(`met conversie: ${updatedQuantity}`);
+const lineTotal = unitPrice * updatedQuantity;
+console.log(lineTotal, typeof lineTotal);

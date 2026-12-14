@@ -24,11 +24,18 @@ console.log('Is 0.1 + 0.2 === 0.3?', sum === 0.3);
 // 3. JOUW BEURT (TODO):
 // a) Reken `itemA` en `itemB` allebei eerst om naar gehele centen (`Math.round(bedrag * 100)`),
 //    tel de centen op en controleer of het totaal exact gelijk is aan `30` (`=== 30`). Print het resultaat!
-
+let bedrag = Math.round(itemA * 100) + Math.round(itemB * 100);
+console.log('bedrag:', bedrag);
+console.log(bedrag === 30);
 // b) Korte-circuitlogica (short-circuiting): voorspel wat onderstaande regel oplevert
 //    als `couponCode` een lege string `''` is, en test daarna ook eens met `'WELKOM10'`:
-const couponCode = '';
+const couponCode = 'WELKOM10';
 const displayedCode = couponCode || 'Geen kortingscode ingevuld';
 console.log('Getoonde code:', displayedCode);
 
 // c) Schrijf hieronder een eigen testgeval met `&&` of `||` (bijv. toegang tot een korting):
+if (couponCode === 'WELKOM10' && bedrag >= 30) {
+  bedrag *= 0.9;
+}
+
+console.log('bedrag na korting:', bedrag);
