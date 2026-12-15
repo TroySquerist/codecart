@@ -33,3 +33,13 @@ console.log('Onder €80:', affordableProducts);
 // d) Gebruik .some() om te controleren of er minstens één uitverkocht artikel (stock === 0) in catalog zit.
 
 // Schrijf hieronder jouw code:
+const inStockProducts = catalog.filter((product) => product.stock > 0);
+const webcamProduct = catalog.find((product) => product.id === 104);
+const missingProduct = catalog.find((product) => product.id === 999);
+const priceLabels = catalog.map((product) => `${product.name} (€${product.price.toFixed(2)})`);
+const soldout = catalog.some((product) => product.stock === 0);
+console.log('in Stock:', inStockProducts);
+console.log('webcam:', webcamProduct);
+console.log('missing:', missingProduct);
+console.log('pricelabels:', priceLabels);
+console.log('soldout?', soldout);
