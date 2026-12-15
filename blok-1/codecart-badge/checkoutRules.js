@@ -36,6 +36,12 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   let subtotal = 0;
   if (quantity > 0 && stock > 0) {
     // TODO: Bereken hier het subtotaal (unitPrice vermenigvuldigd met quantity)
+    subtotal = unitPrice * quantity;
+    console.log('subtotal:', subtotal);
+  } else if (quantity <= 0 || stock === 0) {
+    subtotal = 0;
+  }
+  if (stock < quantity) {
     subtotal = 0;
   }
 
@@ -43,7 +49,7 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   //     krijgt de klant 10% korting (subtotal * 0.10).
   let discountAmount = 0;
   // TODO: Pas 'false' hieronder aan naar de juiste conditie met &&
-  if (false) {
+  if (hasDiscountCode === true && subtotal >= 50) {
     discountAmount = subtotal * 0.1;
   }
 
