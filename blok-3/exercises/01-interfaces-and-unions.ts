@@ -2,6 +2,15 @@
  * BLOK 3 — Oefening 1: Interfaces, Optionele Properties (?) & Union Types
  * Draai dit bestand met:
  *   npx tsx blok-3/exercises/01-interfaces-and-unions.ts
+ *
+ * Korte uitleg:
+ * - `interface`: beschrijft de vaste vorm (eigenschappen & types) van een object.
+ * - Optioneel veld (`?`): een eigenschap zoals `discountCode?: string` mag weggelaten worden.
+ * - Union type (`|`): staat alleen specifieke keuzes of meerdere types toe, bijv. `'customer' | 'admin'`.
+ * - Getypeerde functie: `(param: Type): ReturnType` — vermijd `any`, anders zet je het vangnet uit.
+ *
+ * Meer uitleg:
+ * - Everyday Types (interfaces, unions, `?`): https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
  */
 
 // 1. WORKED EXAMPLE: Union type + Interface met een optioneel veld

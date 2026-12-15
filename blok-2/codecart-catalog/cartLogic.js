@@ -5,6 +5,12 @@
  *   git switch -c feature/shopping-cart
  *
  * Controleer je voortgang in de browser (`npm run dev`) én in de terminal (`npm run check:blok2`).
+ *
+ * Spiekbriefje:
+ * - `.filter((p) => voorwaarde)` -> nieuwe array met alle matches (`[]` bij geen match)
+ * - `.find((p) => voorwaarde)`   -> 1 los object, of `undefined` bij geen match
+ * - `for (const item of cartItems) { ... }` -> herhaal logica voor elk item in de lijst
+ * - Naslag: https://javascript.info/array-methods
  */
 
 // ============================================================================

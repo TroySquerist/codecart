@@ -1,5 +1,14 @@
 /**
  * BLOK 1 — Oefening 2: Datatypes & de Tekst-Optel-Valkuil (typeof & Number)
+ *
+ * Korte uitleg:
+ * - Basis-datatypes: `string` (tekst tussen aanhalingstekens), `number` (getal), `boolean` (`true`/`false`), `undefined`.
+ * - `typeof x`: laat zien welk datatype een waarde heeft.
+ * - `Number('2')`: zet tekst om naar een getal zodat `+` optelt in plaats van tekst aan elkaar plakt.
+ *
+ * Meer uitleg:
+ * - Datatypes: https://javascript.info/types
+ * - Type-conversie (`Number`): https://javascript.info/type-conversions
  */
 
 // 1. PREDICT & RUN: Wat denk je dat onderstaande 4 regels printen?

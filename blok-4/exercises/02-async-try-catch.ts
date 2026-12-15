@@ -2,6 +2,14 @@
  * BLOK 4 — Oefening 2: Asynchrone fouten opvangen met `async/await` & `try / catch`
  * Draai dit bestand met:
  *   npx tsx blok-4/exercises/02-async-try-catch.ts
+ *
+ * Korte uitleg:
+ * - Gooit een `async`-functie een `Error`, dan mislukt ("reject") de `Promise`.
+ * - Zet de `await`-aanroep binnen `try { ... } catch (error) { ... }` om de fout netjes af te vangen
+ *   (zonder `await` binnen `try` schiet de fout langs `catch` heen).
+ *
+ * Meer uitleg:
+ * - Async / await & error handling: https://javascript.info/async-await#error-handling
  */
 
 function wait(ms: number): Promise<void> {

@@ -1,6 +1,13 @@
 /**
  * BLOK 3 — Domeinmodellen voor CodeCart (`models/shopTypes.ts`)
  * Gebruik geen `any`! Laat TypeScript en autocompletion (Ctrl + Spatie) voor je werken.
+ *
+ * Korte uitleg:
+ * - `export`: maakt een `type` of `interface` beschikbaar voor andere bestanden (via `import { ... } from '...'`).
+ * - Centrale types op één plek voorkomen dubbele definities en geven overal autocompletion.
+ *
+ * Meer uitleg:
+ * - Modules (`export` / `import`): https://javascript.info/import-export
  */
 
 export type ProductCategory = 'Accessoires' | 'Kabels & Hubs' | 'Video' | 'Audio';

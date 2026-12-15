@@ -15,6 +15,12 @@ import {
  * Controleer je werk met:
  *   npm run typecheck
  *   npm run check:blok4
+ *
+ * Spiekbriefje:
+ * - `async methode(...): Promise<OrderConfirmation>` -> geeft altijd een Promise met een OrderConfirmation terug.
+ * - Vergeet `await` niet voor `verifyStockInWarehouse(...)` en `simulatePaymentStep(...)`!
+ * - Zet de flow in `try { ... } catch (error) { ... }` zodat elke `throw new Error(...)` netjes `{ status: 'failed', ... }` wordt.
+ * - Naslag: https://javascript.info/async-await
  */
 
 export interface OrderConfirmation {

@@ -1,5 +1,13 @@
 /**
  * BLOK 1 — Oefening 1: De CodeCart Winkelmand-teller (const vs. let & template strings)
+ *
+ * Korte uitleg:
+ * - `const`: variabele die niet opnieuw toegewezen mag worden (standaardkeuze).
+ * - `let`: variabele waarvan de waarde mag veranderen (zoals een teller: `cartQuantity += 1`).
+ * - Template string (backticks `` `...` ``): tekst waarin je met `${variabele}` waarden kunt invullen.
+ *
+ * Meer uitleg:
+ * - Variabelen (`const` / `let`): https://javascript.info/variables
  */
 
 // 1. WORKED EXAMPLE (Bestudeer en voorspel eerst wat er in de terminal verschijnt!)

@@ -2,6 +2,13 @@
  * BLOK 4 — Oefening 3 (Verdieping): Sequentieel `await` vs. Parallel `Promise.all`
  * Draai dit bestand in de terminal met:
  *   npx tsx blok-4/exercises/03-promise-all-and-order.ts
+ *
+ * Korte uitleg:
+ * - Sequentieel (`await` onder elkaar): stap 2 wacht tot stap 1 klaar is (nodig als stappen van elkaar afhangen).
+ * - `await Promise.all([p1, p2])`: start onafhankelijke asynchrone checks tegelijk en wacht tot ze allemaal klaar zijn.
+ *
+ * Meer uitleg:
+ * - Promise.all: https://javascript.info/promise-api#promise-all
  */
 
 import { verifyStockInWarehouse } from '../codecart-checkout/helpers/shopSimulator';

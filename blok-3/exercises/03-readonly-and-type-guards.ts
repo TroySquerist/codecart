@@ -2,6 +2,15 @@
  * BLOK 3 — Oefening 3 (Verdieping): `readonly`, Discriminated Unions & Type Narrowing
  * Draai dit bestand in de terminal met:
  *   npx tsx blok-3/exercises/03-readonly-and-type-guards.ts
+ *
+ * Korte uitleg:
+ * - `readonly`: een eigenschap (zoals `id`) mag na aanmaken niet meer overschreven worden.
+ * - Discriminated union: meerdere object-varianten met één gezamenlijk kenmerk (zoals `ok: true` vs. `ok: false`);
+ *   met `if (result.ok)` weet TypeScript direct welke velden bestaan.
+ *
+ * Meer uitleg:
+ * - Object Types (`readonly`): https://www.typescriptlang.org/docs/handbook/2/objects.html
+ * - Discriminated Unions: https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions
  */
 
 // 1. WORKED EXAMPLE — `readonly` beschermt ID's tegen onbedoeld overschrijven

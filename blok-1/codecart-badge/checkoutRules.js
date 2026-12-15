@@ -6,6 +6,12 @@
  * - Kun je jouw logica automatisch nakijken in de terminal met: `npm run check:blok1`
  *
  * Let op: laat de functieregel bovenaan en het `return`-blok onderaan precies zo staan.
+ *
+ * Spiekbriefje:
+ * - `===` (exact gelijk), `>=` (groter of gelijk), `&&` (ÉN), `||` (OF).
+ * - `if (...) { ... } else if (...) { ... } else { ... }` -> kiest het eerste passende pad.
+ * - Template string `` `€${finalTotal.toFixed(2)}` `` -> tekst met variabele én altijd 2 decimalen.
+ * - Naslag: https://javascript.info/ifelse · https://javascript.info/logical-operators
  */
 
 export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {

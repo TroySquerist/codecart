@@ -1,5 +1,14 @@
 /**
  * BLOK 1 — Oefening 3: Voorraad- en Bestelregels (===, &&, || en if/else)
+ *
+ * Korte uitleg:
+ * - Strikte vergelijking: `===` (gelijk aan), `!==` (niet gelijk aan), `<`, `<=`, `>`, `>=`.
+ * - Logische operatoren: `&&` (ÉN — allebei waar), `||` (OF — minstens één waar), `!` (NIET — keert om).
+ * - `if / else if / else`: voert het eerste blok uit waarvan de voorwaarde `true` is.
+ *
+ * Meer uitleg:
+ * - `if / else`: https://javascript.info/ifelse
+ * - Logische operatoren (`&&`, `||`, `!`): https://javascript.info/logical-operators
  */
 
 // Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:

@@ -2,10 +2,19 @@
  * BLOK 2 — Oefening 4 (Verdieping): Object-referenties & Method Chaining
  * Draai dit bestand in de terminal met:
  *   npx tsx blok-2/exercises/04-reference-and-chaining.js
+ *
+ * Korte uitleg:
+ * - Referentie: `const kopie = origineel` kopieert bij een object/array NIET de inhoud, maar wijst naar hetzelfde object in het geheugen.
+ * - Spread-operator `{ ...origineel }`: maakt wel een nieuw, los object met dezelfde eigenschappen (veilig bij testdata).
+ * - Method chaining: array-methodes direct achter elkaar plakken, bijv. `lijst.filter(...).map(...)`.
+ *
+ * Meer uitleg:
+ * - Object-referenties & kopiëren: https://javascript.info/object-copy
+ * - Array-methodes: https://javascript.info/array-methods
  */
 
 // 1. PREDICT & RUN — Referentie-valkuil bij testdata!
-//    Voorspel: welke prijs print `baseProduct.price` op regel 15?
+//    Voorspel: welke prijs print `baseProduct.price` hieronder?
 const baseProduct = { id: 103, name: 'Ergonomische Muis', price: 49.5, stock: 12 };
 const discountedCopy = baseProduct; // Let op: geen echte kopie, maar dezelfde verwijzing!
 discountedCopy.price = 39.5;

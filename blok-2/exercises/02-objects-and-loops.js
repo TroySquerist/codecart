@@ -2,6 +2,15 @@
  * BLOK 2 — Oefening 2: Product-objecten & for...of Loops
  * Draai dit bestand met:
  *   npx tsx blok-2/exercises/02-objects-and-loops.js
+ *
+ * Korte uitleg:
+ * - Object `{ key: value }`: bundelt eigenschappen van één ding (bijv. één product). Uitlezen doe je met een punt: `product.price`.
+ * - Array `[ ... ]`: een geordende lijst van waarden of objecten. De positie (index) begint bij 0 (`products[0]` is de eerste); met `.push()` voeg je iets toe.
+ * - `for (const item of lijst)`: loopt één voor één langs elk element in een array.
+ *
+ * Meer uitleg:
+ * - Objecten: https://javascript.info/object
+ * - Arrays: https://javascript.info/array
  */
 
 const products = [
@@ -26,5 +35,6 @@ console.log('Op voorraad:', getInStockNamesWithLoop(products));
 // 2. JOUW BEURT (TODO):
 // Schrijf een functie 'calculateTotalStockValue(productList)' die met een for...of loop
 // van elk product (product.price * product.stock) bij elkaar optelt en het totaalbedrag returnt.
+// (Verwachte uitkomst met bovenstaande products: 1043.75)
 
 // Schrijf hieronder jouw functie en test hem met console.log:

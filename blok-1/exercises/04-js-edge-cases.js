@@ -1,5 +1,14 @@
 /**
  * BLOK 1 — Oefening 4 (Verdieping): JavaScript-valkuilen & Grenswaarden
+ *
+ * Korte uitleg:
+ * - `===` vs. `==`: `===` controleert zowel waarde als datatype (voorkomt verrassingen zoals `'5' == 5`); gebruik altijd `===`.
+ * - Floating-point (`0.1 + 0.2`): kommagetallen kunnen afrondfoutjes geven — reken bij geld daarom vaak in gehele centen.
+ * - Short-circuit (`a || b`): geeft `b` terug als `a` leeg/"falsy" is (zoals `''`, `0` of `undefined`).
+ *
+ * Meer uitleg:
+ * - Vergelijkingen (`===` vs. `==`): https://javascript.info/comparison
+ * - Getallen & afronding: https://javascript.info/number#imprecise-calculations
  */
 
 // 1. PREDICT & RUN — Waarom gebruiken we ALTIJD === en nooit == ?

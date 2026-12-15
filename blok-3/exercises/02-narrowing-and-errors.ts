@@ -2,6 +2,15 @@
  * BLOK 3 — Oefening 2: Narrowing (.find() kan undefined zijn!) & try / catch
  * Draai dit bestand met:
  *   npx tsx blok-3/exercises/02-narrowing-and-errors.ts
+ *
+ * Korte uitleg:
+ * - Narrowing: TypeScript "vernauwt" een type zoals `MiniProduct | undefined` (uit `.find()`) zodra jij met `if (!product)` eerst de `undefined`-kans afvangt.
+ * - `throw new Error('...')`: stopt de functie direct en meldt een runtime-fout (bijv. ongeldige voorraad of aantal).
+ * - `try / catch`: vangt een gegooide `Error` netjes op zonder crash (`if (error instanceof Error)` voor `error.message`).
+ *
+ * Meer uitleg:
+ * - Narrowing (TypeScript): https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+ * - Foutafhandeling (`try / catch`): https://javascript.info/try-catch
  */
 
 interface MiniProduct {

@@ -38,6 +38,13 @@ function handleAddToCart(productId) {
     return;
   }
 
+  if (Array.isArray(product)) {
+    showFeedback(
+      `findProductById(${productId}) gaf een array terug i.p.v. één product-object. Gebruik .find() i.p.v. .filter()!`
+    );
+    return;
+  }
+
   const existing = cartItems.find((item) => item.id === product.id);
   if (existing) {
     existing.quantity += 1;
@@ -45,6 +52,7 @@ function handleAddToCart(productId) {
     cartItems.push({
       id: product.id,
       name: product.name,
+      category: product.category,
       price: product.price,
       quantity: 1
     });
@@ -114,7 +122,12 @@ function renderCart() {
 
   cartCountBadge.textContent = `${summary.itemCount} stuks`;
   cartSubtotalEl.textContent = `€${Number(summary.subtotal).toFixed(2)}`;
-  cartFreeShippingEl.textContent = summary.freeShipping ? 'Ja (Gratis!)' : 'Nee (€4.95)';
+  cartFreeShippingEl.textContent =
+    summary.itemCount === 0
+      ? '— (mandje is leeg)'
+      : summary.freeShipping
+        ? 'Ja (Gratis!)'
+        : 'Nee (€4.95)';
 }
 
 categorySelect.addEventListener('change', renderCatalog);

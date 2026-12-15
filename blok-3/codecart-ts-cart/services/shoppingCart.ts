@@ -7,6 +7,13 @@ import { CartItem, Coupon, Product } from '../models/shopTypes';
  * Controleer je werk met:
  *   npm run typecheck
  *   npm run check:blok3
+ *
+ * Spiekbriefje:
+ * - `class`: bundelt eigen data (`private items`) en methodes (`addItem`, `getSubtotal`) in één bouwsteen.
+ * - `constructor(...)`: draait één keer bij `new ShoppingCart(...)` om beginwaarden in te stellen.
+ * - `this`: verwijst binnen een methode naar de data en methodes van dit specifieke winkelmand-object.
+ * - `void`: return-type van een methode die iets uitvoert, maar geen waarde teruggeeft.
+ * - Naslag: https://www.typescriptlang.org/docs/handbook/2/classes.html · https://javascript.info/try-catch
  */
 export class ShoppingCart {
   private items: CartItem[] = [];
