@@ -4,8 +4,8 @@
 
 // Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:
 const stock = 1;
-const requestedQuantity = -3;
-const isAccountBlocked = false;
+const requestedQuantity = 3;
+const isAccountBlocked = true;
 
 // 1. WORKED EXAMPLE: Logische operatoren combineren
 // Een klant mag alleen bestellen als er voorraad is, het aantal minimaal 1 is,
@@ -28,16 +28,18 @@ console.log('Bestelling toegestaan?', canOrder);
 
 // TODO: Vul hier je if / else if / else in:
 let deliveryMessage = '';
-if (stock === 0) {
+if (stock === 0 && canOrder === true) {
   deliveryMessage = 'Niet leverbaar';
-} else if (requestedQuantity <= 0) {
+} else if (requestedQuantity <= 0 && canOrder === true) {
   deliveryMessage = 'Ongeldig aantal';
-} else if (requestedQuantity > stock) {
+} else if (requestedQuantity > stock && canOrder === true) {
   deliveryMessage = 'Onvoldoende voorraad voor dit aantal';
-} else if (stock < 5) {
+} else if (stock < 5 && canOrder === true) {
   deliveryMessage = 'Laatste stuks! morgen in huis';
-} else {
+} else if (canOrder === true) {
   deliveryMessage = 'Direct uit voorraad leverbaar';
+} else {
+  deliveryMessage = 'Mag niet bestellen';
 }
 console.log('Leverstatus:', deliveryMessage);
 
