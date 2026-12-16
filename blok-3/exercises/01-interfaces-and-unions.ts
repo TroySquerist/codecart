@@ -46,3 +46,16 @@ console.log(formatWelcomeBanner(demoCustomer));
 //    - trackingCode?: string (optioneel!)
 // c) Schrijf een getypeerde functie 'describeOrder(order: OrderSummary): string'
 //    en test bewust wat Error Lens doet als je status: 'verloren' probeert mee te geven!
+
+type OrderStatus = 'draft' | 'paid' | 'shipped';
+
+interface OrderSummary {
+  orderId: string;
+  totalAmount: number;
+  status: OrderStatus;
+  trackingCode?: string;
+}
+
+function describeOrder(order: OrderSummary): string {
+  return 'verloren';
+}
