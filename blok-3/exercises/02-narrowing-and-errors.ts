@@ -48,3 +48,11 @@ function reserveStock(productId: number, requestedQty: number): string {
 // print met `if (error instanceof Error) { console.log(error.message); }`.
 
 console.log('Test jouw try / catch hieronder:');
+try {
+  reserveStock(2, 1);
+} catch (error) {
+  if (error instanceof Error) {
+    console.log(error.message);
+  }
+  reserveStock(1, 2);
+}
