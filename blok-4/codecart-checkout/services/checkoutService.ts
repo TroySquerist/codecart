@@ -109,12 +109,40 @@ export class CheckoutService {
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
     // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
-    return {
-      orderNumber: 'N/A',
-      paidAmount: 0,
-      status: 'failed',
-      message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
-    };
+
+    try {
+      const items = input.items.filter((item) => item.quantity > 0);
+      if (items.length === 0) {
+        throw new Error('Winkelmandje is leeg');
+      }
+      let subtotal = 0;
+      for (const item of items) {
+        if ((await verifyStockInWarehouse(item.product.id, item.quantity)) === false) {
+          throw new Error(`geen stock voor item ${item.product.name}`);
+        }
+        subtotal += item.product.price * item.quantity;
+      }
+      if (input.giftWrap === true) {
+        subtotal += 2.95;
+      }
+      if (input.paymentMethod === 'achteraf' && subtotal >= 250) {
+        throw new Error('Bedrag mag niet hoger dan 250 euro zijn voor achteraf betalen');
+      }
+      const finalmessage = await simulatePaymentStep(subtotal, input.paymentMethod);
+      return {
+        orderNumber: `${Math.floor(1000 + Math.random() * 9000)}`,
+        paidAmount: subtotal,
+        status: 'confirmed',
+        message: `Bedankt voor je aankoop (${finalmessage}), de bevestiging is verstuurd naar: ${input.customerEmail}`
+      };
+    } catch (error) {
+      return {
+        orderNumber: 'N/A',
+        paidAmount: 0,
+        status: 'failed',
+        message: error instanceof Error ? error.message : 'er is iets mis gegaan'
+      };
+    }
   }
 
   // =========================================================================
@@ -129,6 +157,7 @@ export class CheckoutService {
   async findAlternativeProducts(soldOutProduct: Product, catalog: Product[]): Promise<Product[]> {
     await wait(200);
     // Optionele bonus:
+    const categorySame = catalog.filter((item) => item.category === soldOutProduct.category);
     return [];
   }
 }
