@@ -40,11 +40,16 @@ async function checkSequential(): Promise<void> {
 //    PARALLEL kunnen!
 async function checkParallel(): Promise<void> {
   const start = Date.now();
-
+  const [mouseAvailable, keyboardAvailable] = await Promise.all([
+    verifyStockInWarehouse(103, 1),
+    verifyStockInWarehouse(101, 1)
+  ]);
   // TODO: Voer beide `verifyStockInWarehouse`-aanroepen parallel uit met `Promise.all`
   //       en log de resultaten + doorlooptijd in ms.
   const elapsedMs = Date.now() - start;
-  console.log(`Parallel (${elapsedMs}ms) -> TODO: implementeer Promise.all`);
+  console.log('mouseAvailable:', mouseAvailable);
+  console.log('keyboardAvailable:', keyboardAvailable);
+  console.log(`Parallel (${elapsedMs}ms)`);
 }
 
 async function runComparison(): Promise<void> {

@@ -33,5 +33,10 @@ async function runDemo(): Promise<void> {
   // Tip: beweeg in VS Code met je muis over `withoutAwait` (type: Promise<string>)
   //      en over `readyText` (type: string) om het verschil direct te zien.
 }
-
+async function runDemo2(): Promise<void> {
+  // 1. PREDICT & RUN: Kijk wat er hieronder gebeurt ZONDER `await`:
+  const withAwait = await calculateWarehouseReadyMessage('Ergonomische Muis');
+  console.log('Zonder await krijg je een tegoedbon:', withAwait);
+}
 runDemo();
+runDemo2();

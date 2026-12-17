@@ -33,6 +33,16 @@ async function testGiftCards(): Promise<void> {
   // binnen een `try { ... } catch (error) { ... }`-blok, zodat het programma netjes
   // "Betaling geweigerd: ..." print i.p.v. te crashen!
   // (Tip: zet `await` echt binnen `try`, en gebruik `if (error instanceof Error)` voor `error.message`.)
+  try {
+    const notapprovedMessage = await validateGiftCardBalance('LEEG-000', 25);
+    console.log(notapprovedMessage);
+  } catch (error) {
+    if (error instanceof Error) {
+      console.log(error.message);
+      const notapprovedMessage = await validateGiftCardBalance('LEEG-001', 25);
+      console.log(notapprovedMessage);
+    }
+  }
 }
 
 testGiftCards();
