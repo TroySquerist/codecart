@@ -6,15 +6,13 @@
  * Korte uitleg:
  * - Gooit een `async`-functie een `Error`, dan mislukt ("reject") de `Promise`.
  * - Zet de `await`-aanroep binnen `try { ... } catch (error) { ... }` om de fout netjes af te vangen
- *   (zonder `await` binnen `try` schiet de fout langs `catch` heen).
+ *   (vergeet je `await` binnen `try`, dan vangt `catch` de fout niet op).
  *
  * Meer uitleg:
  * - Async / await & error handling: https://javascript.info/async-await#error-handling
  */
 
-function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+import { wait } from '../codecart-checkout/helpers/shopSimulator';
 
 async function validateGiftCardBalance(cardCode: string, requiredAmount: number): Promise<string> {
   await wait(300);
@@ -25,14 +23,16 @@ async function validateGiftCardBalance(cardCode: string, requiredAmount: number)
   return `Cadeaukaart ${cardCode} goedgekeurd voor €${requiredAmount.toFixed(2)}.`;
 }
 
-// JOUW BEURT (TODO):
-// Schrijf een `async function testGiftCards(): Promise<void>` waarin je:
-// 1. Eerst een geldige kaart ('CADEAU-50', 25) aanroept met `await` en de tekst logt;
-// 2. Daarna de lege kaart ('LEEG-000', 25) aanroept binnen een `try / catch`-blok,
-//    zodat het programma netjes "Betaling geweigerd: ..." print i.p.v. te crashen!
-
 async function testGiftCards(): Promise<void> {
-  // TODO: Vul hier je async/await + try/catch code in
+  // 1. WORKED EXAMPLE — Geldige cadeaukaart met `await` (draai het bestand alvast om dit te zien):
+  const approvedMessage = await validateGiftCardBalance('CADEAU-50', 25);
+  console.log(approvedMessage);
+
+  // 2. JOUW BEURT (TODO):
+  // Roep nu de lege kaart `validateGiftCardBalance('LEEG-000', 25)` aan met `await`
+  // binnen een `try { ... } catch (error) { ... }`-blok, zodat het programma netjes
+  // "Betaling geweigerd: ..." print i.p.v. te crashen!
+  // (Tip: zet `await` echt binnen `try`, en gebruik `if (error instanceof Error)` voor `error.message`.)
 }
 
 testGiftCards();

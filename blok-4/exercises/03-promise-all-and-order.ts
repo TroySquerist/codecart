@@ -15,8 +15,9 @@ import { verifyStockInWarehouse } from '../codecart-checkout/helpers/shopSimulat
 
 // 1. WORKED EXAMPLE — Sequentieel wachten (1 voor 1: ~350ms + ~350ms = ~700ms)
 async function checkSequential(): Promise<void> {
-  const start = Date.now();
+  const start = Date.now(); // huidig tijdstip in milliseconden
 
+  // Product-ID's uit CodeCart: 103 = Muis, 101 = Toetsenbord
   const mouseAvailable = await verifyStockInWarehouse(103, 1);
   const keyboardAvailable = await verifyStockInWarehouse(101, 1);
 
@@ -27,10 +28,13 @@ async function checkSequential(): Promise<void> {
 }
 
 // 2. JOUW BEURT (TODO) — Parallel wachten met `Promise.all` (~350ms totaal!)
-//    Tip: const [mouseAvailable, keyboardAvailable] = await Promise.all([
-//           verifyStockInWarehouse(103, 1),
-//           verifyStockInWarehouse(101, 1)
-//         ]);
+//    Tip (array destructuring — pakt het 1e en 2e resultaat uit de array direct in losse variabelen):
+//      const [mouseAvailable, keyboardAvailable] = await Promise.all([
+//        verifyStockInWarehouse(103, 1),
+//        verifyStockInWarehouse(101, 1)
+//      ]);
+//    (Liever zonder destructuring? Dan mag ook: `const results = await Promise.all([...]);`
+//     met `results[0]` en `results[1]`.)
 //    Bedenk ook: in een Playwright-test voer je klik-stappen meestal SEQUENTIEEL uit
 //    (eerst inloggen, dan op winkelmand klikken), terwijl onafhankelijke checks prima
 //    PARALLEL kunnen!

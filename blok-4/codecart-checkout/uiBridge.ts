@@ -61,22 +61,32 @@ checkoutBtn.addEventListener('click', async () => {
   statusIndicator.textContent = '⏳ Magazijnvoorraad & betaling worden gecontroleerd (await)...';
   confMessage.style.display = 'none';
 
-  const result = await service.validateAndCheckout({
-    customerEmail: emailInput.value,
-    items: scenarios[scenarioSelect.value] ?? [],
-    giftWrap: giftwrapCheckbox.checked,
-    paymentMethod: paymentSelect.value as PaymentMethod
-  });
+  try {
+    const result = await service.validateAndCheckout({
+      customerEmail: emailInput.value,
+      items: scenarios[scenarioSelect.value] ?? [],
+      giftWrap: giftwrapCheckbox.checked,
+      paymentMethod: paymentSelect.value as PaymentMethod
+    });
 
-  checkoutBtn.disabled = false;
-  statusIndicator.textContent = 'Verwerking afgerond:';
-  confirmationBox.style.display = 'block';
+    statusIndicator.textContent = 'Verwerking afgerond:';
+    confirmationBox.style.display = 'block';
 
-  confStatus.textContent = result.status.toUpperCase();
-  confOrder.textContent = result.orderNumber;
-  confAmount.textContent = `€${result.paidAmount.toFixed(2)}`;
+    confStatus.textContent = result.status.toUpperCase();
+    confOrder.textContent = result.orderNumber;
+    confAmount.textContent = `€${result.paidAmount.toFixed(2)}`;
 
-  confMessage.style.display = 'block';
-  confMessage.className = `alert ${result.status === 'confirmed' ? 'alert-success' : 'alert-error'}`;
-  confMessage.textContent = result.message;
+    confMessage.style.display = 'block';
+    confMessage.className = `alert ${result.status === 'confirmed' ? 'alert-success' : 'alert-error'}`;
+    confMessage.textContent = result.message;
+  } catch (error) {
+    statusIndicator.textContent = 'Ongevangen fout opgetreden:';
+    confirmationBox.style.display = 'none';
+    confMessage.style.display = 'block';
+    confMessage.className = 'alert alert-error';
+    const detail = error instanceof Error ? error.message : String(error);
+    confMessage.textContent = `Ongevangen Error in validateAndCheckout ("${detail}"). Vang fouten af met try / catch in checkoutService.ts!`;
+  } finally {
+    checkoutBtn.disabled = false;
+  }
 });
